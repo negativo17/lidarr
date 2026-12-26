@@ -27,7 +27,7 @@
 
 Name:           lidarr
 Version:        3.1.6.5079
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Automated manager and downloader for Music
 License:        GPLv3
 URL:            https://radarr.video/
@@ -40,6 +40,7 @@ Source2:        %{name}.service
 Source3:        %{name}.xml
 
 Patch0:         https://github.com/Lidarr/Lidarr/pull/5854.patch
+Patch1:         https://github.com/Lidarr/Lidarr/commit/8581d76fa8e17e0706ce5be415fed38e099f8fc0.patch
 
 BuildRequires:  dotnet-sdk-%{dotnet}
 BuildRequires:  firewalld-filesystem
@@ -141,6 +142,9 @@ find %{buildroot} -name "*.pdb" -delete
 %{_unitdir}/%{name}.service
 
 %changelog
+* Sat Dec 26 2026 Simone Caronni <negativo17@gmail.com> - 3.1.6.5079-2
+- Suppress additional ImageSharp advisory.
+
 * Mon Oct 26 2026 Simone Caronni <negativo17@gmail.com> - 3.1.6.5079-1
 - Update to 3.1.6.5079.
 
